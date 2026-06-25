@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PawHaven – Pet Shop & Vet Appointments</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="logo">🐾 PawHaven</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#shop">Pet Shop</a></li>
+      <li><a href="#appointment">Book Vet</a></li>
+      <li><a href="#appointments-list">My Appointments</a></li>
+      <li><a href="#my-orders">My Orders</a></li>
+    </ul>
+    <div class="nav-user" id="nav-user">
+      <!-- Populated by auth check in app.js -->
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Care for Every Paw,<br/><span>Wing & Whisker</span></h1>
+      <p>Shop premium pet supplies and book veterinary appointments — all in one place.</p>
+      <div class="hero-btns">
+        <a href="#shop" class="btn-primary">Browse Shop</a>
+        <a href="#appointment" class="btn-outline">Book Appointment</a>
+      </div>
+    </div>
+    <div class="hero-paws">🐕 🐈 🐇 🦜</div>
+  </section>
+
+  <!-- SHOP SECTION -->
+  <section class="section" id="shop">
+    <h2 class="section-title">Our Pet Shop</h2>
+    <p class="section-sub">Quality food, toys, and accessories for your beloved companions</p>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+      <button class="filter-btn" onclick="filterProducts('food', this)">🍖 Food</button>
+      <button class="filter-btn" onclick="filterProducts('toys', this)">🎾 Toys</button>
+      <button class="filter-btn" onclick="filterProducts('accessories', this)">🏷️ Accessories</button>
+      <button class="filter-btn" onclick="filterProducts('grooming', this)">✂️ Grooming</button>
+    </div>
+
+    <div class="products-grid" id="products-grid">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Cart -->
+    <div class="cart-bar" id="cart-bar">
+      <span>🛒 Cart: <span id="cart-count">0</span> items</span>
+      <span>Total: ₦<span id="cart-total">0</span></span>
+      <button class="btn-primary small" onclick="openCart()">View Cart</button>
+    </div>
+  </section>
+
+  <!-- CART MODAL -->
+  <div class="modal-overlay" id="cart-modal">
+    <div class="modal">
+      <h3>🛒 Your Cart</h3>
+      <div id="cart-items"></div>
+      <div class="cart-footer">
+        <p>Total: ₦<strong id="cart-total-modal">0</strong></p>
+        <button class="btn-primary" onclick="checkout()">Proceed to Checkout</button>
+        <button class="btn-outline" onclick="closeCart()">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPOINTMENT SECTION -->
+  <section class="section alt" id="appointment">
+    <h2 class="section-title">Book a Vet Appointment</h2>
+    <p class="section-sub">Our certified veterinarians are ready to help your pet</p>
+
+    <div class="appointment-layout">
+      <!-- Form -->
+      <div class="appt-form-card">
+        <form id="appt-form" onsubmit="return false;">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Owner's Name *</label>
+              <input type="text" id="owner_name" placeholder="John Doe" required />
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" id="phone" placeholder="+234 800 000 0000" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" id="email" placeholder="you@email.com" required />
+            </div>
+            <div class="form-group">
+              <label>Pet Name *</label>
+              <input type="text" id="pet_name" placeholder="Buddy" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Pet Type *</label>
+              <select id="pet_type" required>
+                <option value="">Select pet type</option>
+                <option value="dog">🐕 Dog</option>
+                <option value="cat">🐈 Cat</option>
+                <option value="bird">🦜 Bird</option>
+                <option value="rabbit">🐇 Rabbit</option>
+                <option value="fish">🐠 Fish</option>
+                <option value="other">🐾 Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Service Type *</label>
+              <select id="service_type" required>
+                <option value="">Select service</option>
+                <option value="checkup">General Check-up</option>
+                <option value="vaccination">Vaccination</option>
+                <option value="surgery">Surgery Consultation</option>
+                <option value="grooming">Professional Grooming</option>
+                <option value="dental">Dental Cleaning</option>
+                <option value="emergency">Emergency Visit</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Preferred Date *</label>
+              <input type="date" id="appt_date" required />
+            </div>
+            <div class="form-group">
+              <label>Preferred Time *</label>
+              <select id="appt_time" required>
+                <option value="">Select time</option>
+                <option value="09:00">09:00 AM</option>
+                <option value="10:00">10:00 AM</option>
+                <option value="11:00">11:00 AM</option>
+                <option value="12:00">12:00 PM</option>
+                <option value="14:00">02:00 PM</option>
+                <option value="15:00">03:00 PM</option>
+                <option value="16:00">04:00 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label>Notes / Symptoms</label>
+            <textarea id="notes" rows="3" placeholder="Describe your pet's symptoms or any additional information..."></textarea>
+          </div>
+          <button class="btn-primary full-btn" onclick="bookAppointment()">📅 Book Appointment</button>
+        </form>
+        <div id="appt-message" class="message hidden"></div>
+      </div>
+
+      <!-- Vet info -->
+      <div class="vet-info">
+        <h3>Our Veterinarians</h3>
+        <div class="vet-card">
+          <div class="vet-avatar">👨‍⚕️</div>
+          <div>
+            <strong>Dr. Adewale Adekoya</strong>
+            <p>Small Animals Specialist</p>
+            <span class="badge available">Available</span>
+          </div>
+        </div>
+        <div class="vet-card">
+          <div class="vet-avatar">👩‍⚕️</div>
+          <div>
+            <strong>Dr. Chioma Eze</strong>
+            <p>Birds & Exotic Pets</p>
+            <span class="badge available">Available</span>
+          </div>
+        </div>
+        <div class="vet-card">
+          <div class="vet-avatar">👨‍⚕️</div>
+          <div>
+            <strong>Dr. Emeka Nwosu</strong>
+            <p>Surgery & Emergencies</p>
+            <span class="badge busy">Busy Today</span>
+          </div>
+        </div>
+        <div class="clinic-hours">
+          <h4>🕐 Clinic Hours</h4>
+          <p>Monday – Friday: 8AM – 6PM</p>
+          <p>Saturday: 9AM – 4PM</p>
+          <p>Sunday: Emergencies only</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPOINTMENTS LIST -->
+  <section class="section" id="appointments-list">
+    <h2 class="section-title">My Appointments</h2>
+    <p class="section-sub">Track and manage your booked vet appointments</p>
+    <div id="appointments-table-wrap">
+      <p style="text-align:center;color:#6b7280;padding:2rem;">Loading appointments...</p>
+    </div>
+  </section>
+
+  <!-- MY ORDERS SECTION -->
+  <section class="section alt" id="my-orders">
+    <h2 class="section-title">My Orders</h2>
+    <p class="section-sub">View all your pet shop purchases and order history</p>
+    <div id="orders-wrap">
+      <p style="text-align:center;color:#6b7280;padding:2rem;">Loading orders...</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div>
+        <h3>🐾 PawHaven</h3>
+        <p>Your complete pet care destination.<br/></p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#shop">Pet Shop</a></li>
+          <li><a href="#appointment">Book Vet</a></li>
+          <li><a href="#my-orders">My Orders</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>📞 +234 800 PAWHAVEN</p>
+        <p>📧 hello@pawhaven.ng</p>
+        <p>📍 Lagos, Nigeria</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2024 PawHaven. All rights reserved. </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
